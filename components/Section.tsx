@@ -13,7 +13,7 @@ export function Section({
     <section aria-labelledby={`${id}-title`} className="mt-16 sm:mt-20">
       <h2
         id={`${id}-title`}
-        className="mb-6 text-sm font-medium text-muted"
+        className="mb-6 text-xl font-semibold tracking-[-0.01em]"
       >
         {title}
       </h2>

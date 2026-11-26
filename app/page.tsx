@@ -1,4 +1,5 @@
 import { about, contact, site } from "@/content";
+import { AzulejoBand } from "@/components/AzulejoBand";
 import { Header } from "@/components/Header";
 import { Section, TextLink } from "@/components/Section";
 import { Experience } from "@/components/Experience";
@@ -6,37 +7,40 @@ import { FeaturedProjects, OtherProjects } from "@/components/Projects";
 
 export default function Home() {
   return (
-    <div className="mx-auto w-full max-w-[680px] px-5 pt-20 pb-12 sm:px-6 sm:pt-28">
-      <Header />
+    <>
+      <AzulejoBand />
+      <div className="mx-auto w-full max-w-[680px] px-5 pt-14 pb-12 sm:px-6 sm:pt-16">
+        <Header />
 
-      <main>
-        <Section id="about" title="About">
-          <p className="text-[1.05rem] leading-[1.7]">{about}</p>
-        </Section>
+        <main>
+          <Section id="about" title="About">
+            <div className="space-y-4">
+              {about.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </Section>
 
-        <Section id="experience" title="Experience">
-          <Experience />
-        </Section>
+          <Section id="experience" title="Experience">
+            <Experience />
+          </Section>
 
-        <Section id="projects" title="Projects">
-          <FeaturedProjects />
-          <h3 className="mt-12 mb-2 text-sm font-medium text-muted">
-            Other projects
-          </h3>
-          <OtherProjects />
-        </Section>
+          <Section id="projects" title="Projects">
+            <FeaturedProjects />
+            <h3 className="mt-10 mb-4 font-semibold text-muted">More projects</h3>
+            <OtherProjects />
+          </Section>
 
-        <Section id="contact" title="Contact">
-          <p className="text-[1.05rem] leading-relaxed">{contact.line}</p>
-          <p className="mt-2 text-[1.05rem]">
-            <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>
-          </p>
-        </Section>
-      </main>
+          <Section id="contact" title="Contact">
+            <p>{contact}</p>
+            <p className="mt-2">
+              <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>
+            </p>
+          </Section>
+        </main>
 
-      <footer className="mt-24 text-sm text-muted">
-        © 2026 {site.name}
-      </footer>
-    </div>
+        <footer className="mt-24 text-sm text-muted">© 2026 {site.name}</footer>
+      </div>
+    </>
   );
 }

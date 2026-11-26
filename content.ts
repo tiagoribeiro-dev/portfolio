@@ -3,29 +3,25 @@
 export type Link = { label: string; href: string };
 
 export type Role = {
-  title: string;
   company: string;
-  location?: string;
+  title: string;
   dates: string;
-  note?: string;
   summary: string;
 };
 
 export type FeaturedProject = {
   name: string;
-  problem: string;
-  bullets: string[];
+  summary: string;
+  facts: string[];
   stack: string[];
-  links: Link[];
+  href?: string;
   status?: string;
 };
 
 export type OtherProject = {
   name: string;
-  description: string;
-  stack?: string[];
+  summary: string;
   href?: string;
-  note?: string;
 };
 
 export const site = {
@@ -33,7 +29,8 @@ export const site = {
   title: "Tiago Ribeiro — Software Engineer",
   description:
     "Software engineer from Porto, Portugal, focused on backend and cloud development, with applied AI as a growing specialisation.",
-  tagline: "Software Engineer · Backend & Cloud · Applied AI — based in Porto, Portugal",
+  role: "Software engineer: backend, cloud and applied AI.",
+  location: "Porto, Portugal",
   email: "tiago.dos.santos.ribeiro@gmail.com",
   links: [
     { label: "GitHub", href: "https://github.com/tiagoribeiro-dev" },
@@ -45,64 +42,47 @@ export const site = {
   ] satisfies Link[],
 };
 
-export const about =
-  "Software engineer from Porto, currently pursuing an MSc in Computer Engineering with a specialisation in Applied AI at ISLA Gaia. I build full-stack web applications end to end, from the database and APIs to authentication and deployment. My focus is backend and cloud development, with applied AI as a growing specialisation.";
+export const about = [
+  "I build full-stack web applications end to end: database, APIs, authentication and deployment. My focus is backend and cloud.",
+  "Currently doing an MSc in Computer Engineering, specialising in Applied AI, at ISLA Gaia.",
+];
 
 export const experience: Role[] = [
   {
-    title: "Software Developer & Customer Service",
     company: "The Park VR",
-    location: "Matosinhos",
-    dates: "Nov 2025 – Present",
-    note: "Part-time",
-    summary:
-      "Built the internal staff operations platform used by 200+ staff members and admins.",
+    title: "Software Developer & Customer Service, part-time",
+    dates: "2025 – now",
+    summary: "Built the staff operations platform used by 200+ staff and admins.",
   },
   {
-    title: "Web Developer Intern",
     company: "Critérios 360",
+    title: "Web Developer Intern, 600 h",
     dates: "2024",
-    note: "600-hour curricular internship",
-    summary:
-      "Built client websites with React and Next.js for a construction company, a pool construction company and a pool products shop.",
+    summary: "Built client websites with React and Next.js.",
   },
   {
-    title: "Web Developer Intern",
-    company: "INEM (National Institute of Medical Emergency)",
+    company: "INEM",
+    title: "Web Developer Intern, 295 h, graded 20/20",
     dates: "2022",
-    note: "295-hour curricular internship, final grade 20/20",
-    summary: "Built a web application to manage INEM's vehicle fleet.",
+    summary: "Built a web app to manage the national medical emergency vehicle fleet.",
   },
 ];
 
 export const featuredProjects: FeaturedProject[] = [
   {
     name: "The Park Operations Platform",
-    problem:
-      "Staff operations platform for The Park VR covering shift scheduling, time tracking, Excel timesheets and QR customer check-in.",
-    bullets: [
-      "Used by 200+ staff members and admins.",
-      "16 pages, 31 API routes, ~14k lines of code.",
-      "Role-based access with NextAuth, bilingual PT/EN, deployed on Vercel.",
-    ],
+    summary:
+      "Shift scheduling, time tracking, Excel timesheets and QR customer check-in for a VR park.",
+    facts: ["200+ users", "31 API routes", "~14k lines", "PT / EN"],
     stack: ["Next.js", "TypeScript", "MongoDB", "NextAuth", "Vercel"],
-    links: [
-      {
-        label: "Repository",
-        href: "https://github.com/tiagoribeiro-dev/thepark-operations-platform",
-      },
-    ],
+    href: "https://github.com/tiagoribeiro-dev/thepark-operations-platform",
   },
   {
     name: "Needer",
-    problem:
-      "Reverse marketplace where clients post what they need and professionals respond.",
-    bullets: [
-      "Commission-free, with an optional paid Pro badge.",
-      "Solo-founded, in development since Sep 2026.",
-    ],
+    summary:
+      "A reverse marketplace: clients post what they need, professionals respond. No commission, optional Pro badge.",
+    facts: ["Solo founder", "Since Sep 2026"],
     stack: [],
-    links: [],
     status: "In development",
   },
 ];
@@ -110,32 +90,24 @@ export const featuredProjects: FeaturedProject[] = [
 export const otherProjects: OtherProject[] = [
   {
     name: "MyBody",
-    description:
-      "Personal health dashboard integrating Fitbit, a smart scale (Python microservice) and weather data, with a 31-rule engine that sends daily recommendations via Telegram.",
-    stack: ["Next.js", "Prisma", "Python"],
-    note: "Private repository",
+    summary:
+      "Health dashboard joining Fitbit, a smart scale and weather data, with daily tips via Telegram.",
   },
   {
     name: "GetOut",
-    description:
-      "App for groups to create outings and confirm who is going. My BSc final project (2026).",
+    summary: "Plan group outings and see who's going. BSc final project.",
     href: "https://github.com/GetOutAPProject/GetOut-APP",
   },
   {
     name: "Autoluzes",
-    description:
-      "Community road-safety app: report broken car lights by licence plate, with AI photo analysis (Gemini) and email alerts.",
-    stack: ["Next.js", "MongoDB"],
+    summary: "Report broken car lights by licence plate, with AI photo checks.",
     href: "https://github.com/tiagoribeiro-dev/Autoluzes",
   },
   {
     name: "Loop",
-    description: "Finance and habit tracker.",
-    stack: ["TypeScript"],
+    summary: "Finance and habit tracker.",
     href: "https://github.com/tiagoribeiro-dev/Loop",
   },
 ];
 
-export const contact = {
-  line: "Open to internships and backend/cloud roles.",
-};
+export const contact = "Open to internships and backend/cloud roles.";

@@ -29,7 +29,8 @@ app/
   globals.css              # colour tokens, automatic dark mode
   icon.svg                 # "TR" favicon
   opengraph-image.tsx      # generated Open Graph image
-components/                # Header, Section, Experience, Projects
+components/                # AzulejoBand, Header, Section, Experience, Projects
+lib/azulejo.ts             # the azulejo tile drawing
 public/                    # CV PDF
 ```
 
@@ -37,6 +38,7 @@ public/                    # CV PDF
 
 - Single column, max width ~680px, generous white space
 - One typeface (Geist) and one accent colour (azulejo blue `#234e9c`)
+- One memorable element: a hand-drawn Porto azulejo tile (SVG, `lib/azulejo.ts`) used for the top band and the Open Graph image
 - Automatic dark mode via `prefers-color-scheme`
 - No animations, charts or decorative effects
 
