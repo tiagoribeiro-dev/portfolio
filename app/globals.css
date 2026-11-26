@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Design tokens — azulejo blue as the single accent */
+:root {
+  --bg: #ffffff;
+  --ink: #1a1d23;
+  --muted: #5b6270;
+  --rule: #e4e7ec;
+  --accent: #234e9c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171c;
+    --ink: #e6e8eb;
+    --muted: #9aa1ad;
+    --rule: #2a2f37;
+    --accent: #8db0ee;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
