@@ -37,7 +37,7 @@ public/                    # CV PDF
 ## Design
 
 - Single column, max width ~680px, generous white space
-- One typeface (Geist) and one accent colour (azulejo blue `#234e9c`)
+- One typeface (JetBrains Mono) and one accent colour (azulejo blue `#234e9c`)
 - One memorable element: a hand-drawn Porto azulejo tile (SVG, `lib/azulejo.ts`) used for the top band and the Open Graph image
 - Automatic dark mode via `prefers-color-scheme`
 - No animations, charts or decorative effects
