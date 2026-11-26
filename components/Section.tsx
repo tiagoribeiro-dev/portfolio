@@ -10,7 +10,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section aria-labelledby={`${id}-title`} className="mt-16 sm:mt-20">
+    <section aria-labelledby={`${id}-title`} className="mt-16 sm:mt-20" data-reveal="">
       <h2
         id={`${id}-title`}
         className="mb-6 text-xl font-semibold tracking-[-0.01em]"
@@ -34,7 +34,7 @@ export function TextLink({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-accent"
+      className="link-slide text-accent"
     >
       {children}
     </a>

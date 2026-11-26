@@ -1,6 +1,6 @@
 import { about, contact, site } from "@/content";
-import { AzulejoBand } from "@/components/AzulejoBand";
 import { Header } from "@/components/Header";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { Section, TextLink } from "@/components/Section";
 import { Experience } from "@/components/Experience";
 import { FeaturedProjects, OtherProjects, SmallerBuilds } from "@/components/Projects";
@@ -8,8 +8,8 @@ import { FeaturedProjects, OtherProjects, SmallerBuilds } from "@/components/Pro
 export default function Home() {
   return (
     <>
-      <AzulejoBand />
-      <div className="mx-auto w-full max-w-[680px] px-5 pt-14 pb-12 sm:px-6 sm:pt-16">
+      <RevealOnScroll />
+      <div className="mx-auto w-full max-w-[680px] px-5 pt-12 pb-12 sm:px-6 sm:pt-20">
         <Header />
 
         <main>

@@ -1,11 +1,15 @@
 import { featuredProjects, otherProjects, smallerBuilds } from "@/content";
+import { CountUp } from "./CountUp";
 import { TextLink } from "./Section";
 
 export function FeaturedProjects() {
   return (
     <div className="space-y-5">
       {featuredProjects.map((project) => (
-        <article key={project.name} className="rounded-md border border-rule p-5 sm:p-6">
+        <article
+          key={project.name}
+          className="rounded-md border border-rule p-5 transition-[border-color,transform] duration-300 hover:border-accent/60 motion-safe:hover:-translate-y-1 sm:p-6"
+        >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="text-lg font-semibold">
               {project.href ? (
@@ -25,7 +29,7 @@ export function FeaturedProjects() {
                 key={fact}
                 className="rounded bg-accent/8 px-2 py-0.5 text-sm font-medium text-accent"
               >
-                {fact}
+                <CountUp text={fact} />
               </li>
             ))}
           </ul>

@@ -1,39 +1,70 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/content";
-import { palettes, tileDataUri } from "@/lib/azulejo";
 
 export const alt = site.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const TILE = 126; // 5 rows fill the 630px height exactly
-const COLS = 3;
-const ROWS = 5;
+const lines: { cmd: string; out: string; big?: boolean; ok?: boolean }[] = [
+  { cmd: "whoami", out: site.name, big: true },
+  { cmd: "cat role.txt", out: "Backend, cloud and applied AI" },
+  { cmd: "cat location.txt", out: site.location },
+  { cmd: "status --hiring", out: "open to internships", ok: true },
+];
 
 export default function OpengraphImage() {
-  const tile = tileDataUri(palettes.light);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff" }}>
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#e9edf3",
+        }}
+      >
         <div
           style={{
-            flex: 1,
+            width: 1040,
             display: "flex",
             flexDirection: "column",
-            justifyContent: "center",
-            padding: "0 72px",
-            color: "#1a1d23",
+            background: "#13171d",
+            borderRadius: 16,
+            color: "#a3abb8",
+            fontFamily: "monospace",
           }}
         >
-          <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -2 }}>{site.name}</div>
-          <div style={{ marginTop: 20, fontSize: 34 }}>Backend, cloud and applied AI</div>
-          <div style={{ marginTop: 8, fontSize: 34, color: "#5b6270" }}>{site.location}</div>
-        </div>
-        <div style={{ width: TILE * COLS, display: "flex", flexWrap: "wrap" }}>
-          {Array.from({ length: COLS * ROWS }, (_, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={tile} width={TILE} height={TILE} alt="" />
-          ))}
+          <div style={{ padding: "18px 32px", fontSize: 22, borderBottom: "1px solid #2a2f37" }}>
+            tiago@porto: ~
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", padding: "28px 32px 36px", fontSize: 30 }}>
+            {lines.map((line) => (
+              <div key={line.cmd} style={{ display: "flex", flexDirection: "column", marginBottom: 14 }}>
+                <div style={{ display: "flex", color: "#e6e8eb" }}>
+                  <span style={{ color: "#7fa3e0", marginRight: 16 }}>$</span>
+                  {line.cmd}
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    fontSize: line.big ? 64 : 30,
+                    fontWeight: line.big ? 700 : 400,
+                    color: line.big ? "#ffffff" : "#a3abb8",
+                  }}
+                >
+                  {line.ok && (
+                    <span
+                      style={{ width: 16, height: 16, borderRadius: 8, background: "#4ade80", marginRight: 14 }}
+                    />
+                  )}
+                  {line.out}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     ),
