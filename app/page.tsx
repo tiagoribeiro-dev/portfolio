@@ -3,7 +3,7 @@ import { AzulejoBand } from "@/components/AzulejoBand";
 import { Header } from "@/components/Header";
 import { Section, TextLink } from "@/components/Section";
 import { Experience } from "@/components/Experience";
-import { FeaturedProjects, OtherProjects } from "@/components/Projects";
+import { FeaturedProjects, OtherProjects, SmallerBuilds } from "@/components/Projects";
 
 export default function Home() {
   return (
@@ -29,6 +29,8 @@ export default function Home() {
             <FeaturedProjects />
             <h3 className="mt-10 mb-4 font-semibold text-muted">More projects</h3>
             <OtherProjects />
+            <h3 className="mt-10 mb-4 font-semibold text-muted">Smaller builds</h3>
+            <SmallerBuilds />
           </Section>
 
           <Section id="contact" title="Contact">

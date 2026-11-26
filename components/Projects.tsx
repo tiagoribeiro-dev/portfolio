@@ -1,4 +1,4 @@
-import { featuredProjects, otherProjects } from "@/content";
+import { featuredProjects, otherProjects, smallerBuilds } from "@/content";
 import { TextLink } from "./Section";
 
 export function FeaturedProjects() {
@@ -35,6 +35,18 @@ export function FeaturedProjects() {
         </article>
       ))}
     </div>
+  );
+}
+
+export function SmallerBuilds() {
+  return (
+    <ul className="space-y-1 text-muted">
+      {smallerBuilds.map((item) => (
+        <li key={item} className="before:mr-2 before:text-accent before:content-['>']">
+          {item}
+        </li>
+      ))}
+    </ul>
   );
 }
 

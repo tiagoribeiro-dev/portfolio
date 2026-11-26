@@ -110,4 +110,11 @@ export const otherProjects: OtherProject[] = [
   },
 ];
 
-export const contact = "Open to internships and backend/cloud roles.";
+// Quick builds and experiments, shown as a short list under the projects.
+export const smallerBuilds: string[] = [
+  "Two calorie trackers",
+  "A bot for a sports betting group",
+  "A trading bot",
+];
+
+export const contact ="Open to internships and backend/cloud roles.";
