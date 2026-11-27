@@ -53,6 +53,27 @@ export function Shell({ tree, docs, children }: { tree: TreeNode[]; docs: DocInf
     editorRef.current?.scrollTo({ top: 0 });
   }, [pathname]);
 
+  // Editor shortcuts:
+  //   Ctrl+` (US/UK), Ctrl+Ç (PT), Ctrl+J  -> show / hide terminal
+  //   Ctrl+B                               -> show / hide explorer
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+      const key = e.key.toLowerCase();
+      const isTerminal =
+        e.code === "Backquote" || key === "`" || key === "ç" || e.code === "Semicolon" || key === "j";
+      if (isTerminal) {
+        e.preventDefault();
+        setPanelOpen((open) => !open);
+      } else if (key === "b") {
+        e.preventDefault();
+        setSidebarOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   useEffect(() => {
     if (!drawerOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setDrawerOpen(false);
@@ -93,7 +114,7 @@ export function Shell({ tree, docs, children }: { tree: TreeNode[]; docs: DocInf
             onClick={() => setSidebarOpen((open) => !open)}
             aria-label="Toggle file explorer"
             aria-pressed={sidebarOpen}
-            title="Explorer"
+            title="Explorer (Ctrl+B)"
             className={`${iconButton} border-l-2 ${sidebarOpen ? "border-ide-accent text-ide-fg-strong" : "border-transparent"}`}
           >
             <FilesIcon size={22} />
@@ -108,7 +129,7 @@ export function Shell({ tree, docs, children }: { tree: TreeNode[]; docs: DocInf
             onClick={() => setPanelOpen((open) => !open)}
             aria-label="Toggle terminal"
             aria-pressed={panelOpen}
-            title="Terminal"
+            title="Terminal (Ctrl+Ç / Ctrl+` / Ctrl+J)"
             className={`${iconButton} mt-auto border-l-2 border-transparent`}
           >
             <TerminalIcon size={21} />

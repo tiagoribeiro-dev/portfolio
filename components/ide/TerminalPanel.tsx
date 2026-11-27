@@ -64,6 +64,7 @@ export function TerminalPanel({ onClose }: { onClose: () => void }) {
           type="button"
           onClick={onClose}
           aria-label="Close terminal"
+          title="Close terminal (Ctrl+Ç)"
           className="rounded p-0.5 text-ide-muted hover:bg-ide-hover hover:text-ide-fg"
         >
           <CloseIcon size={15} />
