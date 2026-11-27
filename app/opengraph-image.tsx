@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
-import { site } from "@/content";
+const site = { name: "Tiago Ribeiro", location: "Porto, Portugal" };
 
-export const alt = site.title;
+export const alt = "Tiago Ribeiro — Software Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
