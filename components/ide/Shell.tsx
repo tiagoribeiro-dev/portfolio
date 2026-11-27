@@ -75,7 +75,7 @@ export function Shell({ tree, docs, children }: { tree: TreeNode[]; docs: DocInf
         >
           <MenuIcon size={18} />
         </button>
-        <span className="flex size-5 items-center justify-center rounded-[4px] bg-ide-accent text-[10px] font-bold text-white">
+        <span className="flex size-5 items-center justify-center rounded-[4px] bg-ide-status text-[10px] font-bold text-white">
           TR
         </span>
         <div className="mx-auto flex h-6 w-full max-w-[420px] items-center justify-center gap-2 rounded-md border border-ide-border bg-ide-input px-3 text-ide-muted">

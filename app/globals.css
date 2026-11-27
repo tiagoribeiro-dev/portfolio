@@ -9,7 +9,7 @@
   --ide-border: #2c2d31;
   --ide-fg: #c9ccd1;
   --ide-fg-strong: #f1f2f4;
-  --ide-muted: #858a93;
+  --ide-muted: #959aa3;
   --ide-hover: #2a2c31;
   --ide-selected: #2b3a55;
   --ide-accent: #4f8ff7;
@@ -150,12 +150,13 @@ details[open] > summary > .folder-chevron {
 
 .md a {
   color: var(--ide-accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ide-accent) 45%, transparent);
+  text-underline-offset: 3px;
 }
 
 .md a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--ide-accent);
 }
 
 .md a:focus-visible {
