@@ -36,12 +36,12 @@ Built a web application to manage the vehicle fleet of INEM, Portugal's National
 
 | Project | What it is | Stack |
 | --- | --- | --- |
-| [the-park-operations-platform](/projects/the-park-operations-platform) | Staff operations platform, 200+ users | Next.js, TypeScript, MongoDB |
-| [needer](/projects/needer) | Reverse marketplace (in development) | — |
-| [mybody](/projects/mybody) | Personal health dashboard | Next.js, Prisma, Python |
-| [getout](/projects/getout) | Group outings app, BSc final project | — |
-| [autoluzes](/projects/autoluzes) | Road-safety reporting app with AI | Next.js, MongoDB |
-| [loop](/projects/loop) | Finance and habit tracker | TypeScript |
+| [the-park-operations-platform](/projects/the-park-operations-platform) | Staff operations platform, 200+ users | Next.js, TypeScript, MongoDB, NextAuth, Tailwind CSS, Vercel |
+| [needer](/projects/needer) | Reverse marketplace (in development) | Next.js, TypeScript, MongoDB, NextAuth, next-intl, UploadThing, Zod, Vercel |
+| [mybody](/projects/mybody) | Personal health dashboard | Next.js, TypeScript, Prisma, SQLite, Python, Telegram API |
+| [getout](/projects/getout) | Mobile app for group outings, BSc final project | Flutter, Dart, Firebase, Cloud Functions, Google Maps, Stripe |
+| [autoluzes](/projects/autoluzes) | Road-safety reporting app with AI | Next.js, TypeScript, MongoDB, NextAuth, Gemini API, Resend |
+| [loop](/projects/loop) | Finance and habit tracker | Next.js, TypeScript, Supabase, Stripe, Resend, Recharts |
 | [smaller-builds](/projects/smaller-builds) | Bots and small tools | — |
 
 ## Contact

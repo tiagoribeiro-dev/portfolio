@@ -14,7 +14,7 @@ Staff operations platform for The Park VR, covering shift scheduling, time track
 
 ## Stack
 
-Next.js · TypeScript · MongoDB · NextAuth · Vercel
+Next.js · TypeScript · MongoDB (Mongoose) · NextAuth · Tailwind CSS · SheetJS (Excel) · Vercel
 
 ## Links
 

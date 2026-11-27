@@ -4,7 +4,7 @@ Finance and habit tracker.
 
 ## Stack
 
-TypeScript
+Next.js · TypeScript · Supabase · Stripe · Resend (React Email) · Recharts · Tailwind CSS
 
 ## Links
 

@@ -12,7 +12,7 @@ Community road-safety app: report broken car lights by licence plate, with AI ph
 
 ## Stack
 
-Next.js · MongoDB · Gemini
+Next.js · TypeScript · MongoDB (Mongoose) · NextAuth · Gemini API · Resend · next-intl · Tailwind CSS
 
 ## Links
 

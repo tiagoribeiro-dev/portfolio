@@ -13,7 +13,7 @@ Personal health dashboard that brings together Fitbit, a smart scale and weather
 
 ## Stack
 
-Next.js · Prisma · Python
+Next.js · TypeScript · Prisma · SQLite · Recharts · Python · Telegram API
 
 ## Links
 
