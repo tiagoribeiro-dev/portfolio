@@ -163,7 +163,7 @@ export function Shell({ tree, docs, children }: { tree: TreeNode[]; docs: DocInf
             {children}
           </main>
           {panelOpen && (
-            <div className="hidden h-[215px] shrink-0 md:block">
+            <div className="hidden h-[260px] shrink-0 md:block">
               <TerminalPanel onClose={() => setPanelOpen(false)} />
             </div>
           )}
